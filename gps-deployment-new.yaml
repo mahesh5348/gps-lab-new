@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gps-deployment-new
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gpslab
+  template:
+    metadata:
+      labels:
+        app: gpslab
+    spec:
+      containers:
+      - name: gps-container-new
+        image: gps-lab-image
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
